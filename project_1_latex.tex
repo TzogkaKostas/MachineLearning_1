@@ -1,0 +1,197 @@
+\documentclass{article}
+
+% If you're new to LaTeX, here's some short tutorials:
+% https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes
+% https://en.wikibooks.org/wiki/LaTeX/Basics
+
+% Formatting
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[titletoc,title]{appendix}
+
+% Math
+% https://www.overleaf.com/learn/latex/Mathematical_expressions
+% https://en.wikibooks.org/wiki/LaTeX/Mathematics
+\usepackage{amsmath,amsfonts,amssymb,mathtools}
+
+% Images
+% https://www.overleaf.com/learn/latex/Inserting_Images
+% https://en.wikibooks.org/wiki/LaTeX/Floats,_Figures_and_Captions
+\usepackage{graphicx,float}
+
+% Tables
+% https://www.overleaf.com/learn/latex/Tables
+% https://en.wikibooks.org/wiki/LaTeX/Tables
+
+
+\usepackage{hyperref}
+% Title content
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% REPLACE YOUR NAME AND DATE HERE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{M124 Coursework Template}
+\author{Your Name}
+\date{February 25, 2021}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+	
+	\maketitle
+
+% [4 3 0 3]
+% [5 0 2 3]
+
+	
+	\section{Vectors and Matrices}
+
+	\subsection{Random Generation}
+	$
+	X = \begin{bmatrix}
+		5 & 0 & 3 & 3 \\
+		7 & 9 & 3 & 5 \\
+		2 & 4 & 7 & 6
+	\end{bmatrix}, 
+	Y = \begin{bmatrix}
+		8 & 8 & 1 \\
+		6 & 7 & 7 \\
+		8 & 1 & 5 \\
+		9 & 8 & 9
+	\end{bmatrix},
+	g = \begin{bmatrix} 4 \\ 3 \\ 0 \\ 3 \end{bmatrix},
+	z = \begin{bmatrix} 5 \\ 0 \\ 2 \\ 3 \end{bmatrix}
+	$
+
+	\subsection{Tasks}
+	$ 
+	g \cdot z = 
+	\begin{bmatrix} 4 \\ 3 \\ 0 \\ 3 \end{bmatrix}
+	\cdot
+	\begin{bmatrix} 5 \\ 0 \\ 2 \\ 3 \end{bmatrix}
+	= 4*5 + 3*0 + 0*2 + 3*3 = 29
+	$ \\ 
+	$
+	X \cdot g = 
+	\begin{bmatrix}
+		5 & 0 & 3 & 3 \\
+		7 & 9 & 3 & 5 \\
+		2 & 4 & 7 & 6
+	\end{bmatrix}
+	\cdot
+	\begin{bmatrix} 4 \\ 3 \\ 0 \\ 3 \end{bmatrix}
+	=
+	\begin{bmatrix}
+		5*4 + 0*3 + 3*0 + 3*3 \\
+		7*4 + 9*3 + 3*0 + 5*3 \\
+		2*4 + 4*3 + 7*0 + 6*3
+	\end{bmatrix}
+	=
+	\begin{bmatrix}
+		29 \\
+		70 \\
+		38
+	\end{bmatrix} 
+	$\\
+	$
+	X \cdot Y =
+	\begin{bmatrix}
+		5 & 0 & 3 & 3 \\
+		7 & 9 & 3 & 5 \\
+		2 & 4 & 7 & 6
+	\end{bmatrix}
+	\cdot
+	\begin{bmatrix}
+		8 & 8 & 1 \\
+		6 & 7 & 7 \\
+		8 & 1 & 5 \\
+		9 & 8 & 9
+	\end{bmatrix}
+	= \\
+	=
+	\begin{bmatrix}
+		5*8 + 0*6 + 3*8 + 3*9 &
+		5*8 + 0*7 + 3*1 + 3*8 &
+		5*1 + 0*7 + 3*5 + 3*9 \\
+		7*8 + 9*6 + 3*8 + 5*9 &
+		7*8 + 9*7 + 3*1 + 5*8 &
+		7*1 + 9*7 + 3*5 + 5*9 \\
+		2*8 + 4*6 + 7*8 + 6*9 &
+		2*8 + 4*7 + 7*1 + 6*8 &
+		2*1 + 4*7 + 7*5 + 6*9 \\
+	\end{bmatrix}
+	=
+	\begin{bmatrix}
+		91 & 67 & 47 \\
+		179 & 162 & 130 \\
+		150 & 99 & 119
+	\end{bmatrix}
+	$\\
+	$
+	\lVert X \rVert_{F} = \sqrt{\sum_i^3\sum_j^4 |a_{ij}|^2} = 
+	(5^2 + 0^2 + 3^2 + 3^2) + (7^2 + 9^2 + 3^2 + 5^2) +
+	(2^2 + 4^2 + 7^2 + 6^2) = \sqrt{312} = 17.6635217327
+	$\\ 
+	$
+	\lVert Y \rVert_{F} = \sqrt{\sum_i^4\sum_j^3 |a_{ij}|^2} = 
+	(8^2 + 8^2 + 1^2) + (6^2 + 7^2 + 7^2) + (8^2 + 1^2 + 5^2) +
+	(9^2 + 8^2 + 9^2) = \sqrt{579} = 24.062418831
+	$\\
+	$
+	\lVert g \rVert_{F} = \sqrt{\sum_i^4|a_{i}|^2} = 
+	(4^2 + 3^2 + 0^2 + 3^2) = \sqrt{34} = 5.83095189485
+	$\\
+	$
+	\lVert z \rVert_{F} = \sqrt{\sum_i^4|a_{i}|^2} = 
+	(5^2 + 0^2 + 2^2 + 3^2) = \sqrt{38} = 6.16441400297
+	$
+
+
+
+	\section{Gradient Computation}
+
+
+	% \section{\LaTeX Mathematics}
+	% Typesetting equations is very easy. 
+	
+	% For inline equations use: \$equation here\$, e.g., $ x + y = 2$, $x^2 = 0$, $\frac{1}{2}$. 
+	
+	% For larger equations use \textbackslash [ equation here \textbackslash], producing:
+	% \[
+	% 	x = \sum_{i=1}^\infty c_i
+	% \]
+	
+	% For multiple equations that you want to align, use the \textit{align} environment (and the \textit{align*} to skip enumeration of the equations):
+	
+	% \begin{align}
+	% 	x &= x + 1 \\
+	% 	y &= z+3
+	% \end{align}
+
+	% with align*:
+	% \begin{align*}
+	% 	x &= x + 1 \\
+	% 	y &= z+2
+	% \end{align*}
+	
+
+	
+	
+	% % Computational Results
+	% \section{Computational Results}
+	% Add your computational results here. See Table~\ref{tab:simple} for how to include a table in your document.
+	
+	% \begin{table}[h!]
+	% 	\centering
+	% 	\begin{tabular}{ccc}
+	% 		 Course & Years & Opt\\\hline
+	% 		 ML & 2021 & Y \\
+	% 		 SP & 2019 & N\\
+	% 		 CO & 2011 & Y
+			
+	% 	\end{tabular}
+	% 	\caption{A simple table.}
+	% 	\label{tab:simple}
+	% \end{table}
+	
+\end{document}
