@@ -44,33 +44,39 @@
 % [5 0 2 3]
 
 	
-	\section{Vectors and Matrices}
+\section{Vectors and Matrices}
 
-	\subsection{Random Generation}
+\subsection{Random Generation}
+	\begin{enumerate}
+	\item
 	$
 	X = \begin{bmatrix}
 		5 & 0 & 3 & 3 \\
 		7 & 9 & 3 & 5 \\
 		2 & 4 & 7 & 6
-	\end{bmatrix}, 
+	\end{bmatrix},\ 
 	Y = \begin{bmatrix}
 		8 & 8 & 1 \\
 		6 & 7 & 7 \\
 		8 & 1 & 5 \\
 		9 & 8 & 9
-	\end{bmatrix},
-	g = \begin{bmatrix} 4 \\ 3 \\ 0 \\ 3 \end{bmatrix},
+	\end{bmatrix},\
+	g = \begin{bmatrix} 4 \\ 3 \\ 0 \\ 3 \end{bmatrix},\
 	z = \begin{bmatrix} 5 \\ 0 \\ 2 \\ 3 \end{bmatrix}
 	$
+	\end{enumerate}
 
 	\subsection{Tasks}
-	$ 
+	\begin{enumerate}
+	\item
+	$
 	g \cdot z = 
 	\begin{bmatrix} 4 \\ 3 \\ 0 \\ 3 \end{bmatrix}
 	\cdot
 	\begin{bmatrix} 5 \\ 0 \\ 2 \\ 3 \end{bmatrix}
 	= 4*5 + 3*0 + 0*2 + 3*3 = 29
-	$ \\ 
+	$ \\\\
+	\item
 	$
 	X \cdot g = 
 	\begin{bmatrix}
@@ -92,7 +98,8 @@
 		70 \\
 		38
 	\end{bmatrix} 
-	$\\
+	$
+	\item
 	$
 	X \cdot Y =
 	\begin{bmatrix}
@@ -126,29 +133,65 @@
 		179 & 162 & 130 \\
 		150 & 99 & 119
 	\end{bmatrix}
-	$\\
 	$
+	\item
+	$ 
 	\lVert X \rVert_{F} = \sqrt{\sum_i^3\sum_j^4 |a_{ij}|^2} = 
 	(5^2 + 0^2 + 3^2 + 3^2) + (7^2 + 9^2 + 3^2 + 5^2) +
 	(2^2 + 4^2 + 7^2 + 6^2) = \sqrt{312} = 17.6635217327
-	$\\ 
+	$
+	\item
 	$
 	\lVert Y \rVert_{F} = \sqrt{\sum_i^4\sum_j^3 |a_{ij}|^2} = 
 	(8^2 + 8^2 + 1^2) + (6^2 + 7^2 + 7^2) + (8^2 + 1^2 + 5^2) +
 	(9^2 + 8^2 + 9^2) = \sqrt{579} = 24.062418831
-	$\\
+	$
+	\item
 	$
 	\lVert g \rVert_{F} = \sqrt{\sum_i^4|a_{i}|^2} = 
 	(4^2 + 3^2 + 0^2 + 3^2) = \sqrt{34} = 5.83095189485
-	$\\
+	$
+	\item
 	$
 	\lVert z \rVert_{F} = \sqrt{\sum_i^4|a_{i}|^2} = 
 	(5^2 + 0^2 + 2^2 + 3^2) = \sqrt{38} = 6.16441400297
 	$
+\end{enumerate}
 
 
 
-	\section{Gradient Computation}
+\section{Gradient Computation}
+\begin{enumerate}
+	\item
+	$
+	\nabla (f(x)) = \frac{\partial(f(x))}{\partial x} = 
+	\frac{\partial(x^TAx + b^Tx)}{\partial x}
+	= \frac{\partial(x^TAx)}{\partial x} + \frac{\partial(b^Tx)}{\partial x} =
+	x^T\frac{\partial(Ax)}{\partial x} + 
+	\frac{\partial(x^T)}{\partial x}(Ax)^T + 
+	b^T\frac{\partial(x)}{\partial x} = \\
+	= x^TA\frac{\partial(x)}{\partial x} +
+	(\frac{\partial(x)}{\partial x})^T(Ax)^T + b^T
+	= x^TA + (Ax)^T + b^T = x^TA + x^TA^T + b^T = x^T (A + A^T)+ b^T = \\
+	= x^T (A + A) + b^T = 2x^TA + b^T
+	$, since A is symmetric.
+	\item
+	$
+	f(x) = sin(x),\ g(x) = x^3,\ h(x) = 5x. \\ 
+	Therefore,\ f'(x) = cos(x),\ g'(x) = 3x^2,\ h'(x) = 5.\\
+	Hence, c'(x) = (f(g(h(x))))' = f'(g(h(x)))(g(h(x))' = 
+	f'(g(h(x)))g'(h(x))h'(x) = cos((5x)^3) 3 (5x)^2 5 =\\
+	= 15cos((5x)^3)(5x)^3
+	$
+	\item
+	$
+	\nabla_2^xf(x) = \frac{\partial^2( f(x)}{\partial x^2} = 
+	\frac{\partial (2x^TA + b^T)}{\partial x} =
+	\frac{\partial (2x^TA)}{\partial x} +
+	\frac{\partial (b^T)}{\partial x} =
+	2A\frac{\partial (x^T)}{\partial x} = 2A
+	$
+	\end{enumerate}
 
 
 	% \section{\LaTeX Mathematics}
