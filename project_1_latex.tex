@@ -228,50 +228,35 @@
 	$X^TXb = X^Ty \\\\
 	b = (X^TX)^{-1}X^Ty \\\\
 	$
-	\subsection{Implementation}
+	\subsection{Results and conclusions on the implementation}
+	A lot of experiments were performed in order to investigate how
+	the different features selection/combination was affecting the regression performance.
+	The results and conclusions are the following:
+	\begin{enumerate}
+	\item
+	By examining the correlation matrix, it seemed that some features were 
+	highly correlated and they were removed. Experiments without the 'RAD', 'TAX',
+	'NOX' etc feature were performed and the performance was improved.
+	\item
+	By examining the correlation matrix, it seemed that some features were 
+	highly uncorrelated with the target variable. Hence, they were removed
+	and the performance was improved.
+	\item
+	Although someone would think that having and using more features would 
+	produce better results, that is not always true. Indeed, having more
+	information to provide into the regression model is quite useful and it 
+	can improve the training and prediction results. But sometimes, some 
+	features are highly correlated, they bring the same information to our
+	model and the training performance is decreased. Also, sometimes some
+	features are uncorrelated to the target variable. Hence, not only they
+	don't bring any useful information to the model but decrease the overall
+	training and predicting performance.
+	\item
+	A lot of experiments were performed with different splitting rations. 
+	90-10, 80-20, 70-30 etc. The best performance was achieved by splitting 
+	int 90\% training and 10\% test data.
+\end{enumerate}		
 
 
-	% \section{\LaTeX Mathematics}
-	% Typesetting equations is very easy. 
-	
-	% For inline equations use: \$equation here\$, e.g., $ x + y = 2$, $x^2 = 0$, $\frac{1}{2}$. 
-	
-	% For larger equations use \textbackslash [ equation here \textbackslash], producing:
-	% \[
-	% 	x = \sum_{i=1}^\infty c_i
-	% \]
-	
-	% For multiple equations that you want to align, use the \textit{align} environment (and the \textit{align*} to skip enumeration of the equations):
-	
-	% \begin{align}
-	% 	x &= x + 1 \\
-	% 	y &= z+3
-	% \end{align}
-
-	% with align*:
-	% \begin{align*}
-	% 	x &= x + 1 \\
-	% 	y &= z+2
-	% \end{align*}
-	
-
-	
-	
-	% % Computational Results
-	% \section{Computational Results}
-	% Add your computational results here. See Table~\ref{tab:simple} for how to include a table in your document.
-	
-	% \begin{table}[h!]
-	% 	\centering
-	% 	\begin{tabular}{ccc}
-	% 		 Course & Years & Opt\\\hline
-	% 		 ML & 2021 & Y \\
-	% 		 SP & 2019 & N\\
-	% 		 CO & 2011 & Y
-			
-	% 	\end{tabular}
-	% 	\caption{A simple table.}
-	% 	\label{tab:simple}
-	% \end{table}
 	
 \end{document}
