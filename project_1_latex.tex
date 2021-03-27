@@ -194,6 +194,42 @@
 	\end{enumerate}
 
 	\section{Linear Regression}
+	\subsection{Derivation of the Ordinary Least Squares estimator for multiple
+	regressors}
+	$
+	RSS = e_1^2 + e_2^2 + ... + e_N^2 = \sum_i^N e_i^2 =
+	\begin{bmatrix} e_1 & e_2 & \cdots & e_N \end{bmatrix}
+	\cdot
+	\begin{bmatrix} e_1 \\ e_2 \\ \vdots \\ e_N \end{bmatrix}
+	= e^T e = (y - Xb)^T (y - Xb) = \\ = (y^T - (Xb)^T)(y - Xb) =
+	y^Ty - y^TXb - (Xb)^Ty + (Xb)^TXb = y^Ty - (Xb)^Ty - (Xb)^Ty + (Xb)^TXb = \\
+	= y^Ty - 2(Xb)^Ty + (Xb)^TXb = y^Ty - 2b^TX^Ty + b^TX^TXb
+	$\\\\
+	%
+	%
+	We are looking for b, such that RSS is minimized. Therefore, we need
+	to find the derivative and equate to zero. In order to do that we need to
+	use the following statement:
+	$\frac{\partial (b^TX^TXb)}{\partial b} = 2X^TXb $ (1).
+	This is true because $X^TX$ is symmetric and $b^TX^TXb$ can be written as
+	$b^T(X^TX)b$ = $b^TAb$ which was proved in the previous exercise that is
+	equal to $2b^T(X^TX)$. \\\\
+	%
+	%
+	Therefore:\\\\
+	$
+	\frac{\partial (RSS)}{\partial b} = 0 \\\\
+	\frac{\partial (y^Ty - 2b^TX^Ty + b^TX^TXb)}{\partial b} = 0 \\\\
+	\frac{\partial (y^Ty - 2b^TX^Ty + b^TX^TXb)}{\partial b} = 0 \\\\
+	\frac{\partial (y^Ty)}{\partial b} - \frac{\partial (2b^TX^Ty)}{\partial b} +
+	\frac{\partial (b^TX^TXb)}{\partial b} = 0 \\\\
+	-2X^Ty + 2X^TXb = 0
+	$, because of (1)  \\\\
+	$X^TXb = X^Ty \\\\
+	b = (X^TX)^{-1}X^Ty \\\\
+	$
+	\subsection{Implementation}
+
 
 	% \section{\LaTeX Mathematics}
 	% Typesetting equations is very easy. 
